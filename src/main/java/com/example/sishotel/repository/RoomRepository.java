@@ -1,0 +1,12 @@
+package com.example.sishotel.repository;
+
+import com.example.sishotel.model.Room;
+import com.example.sishotel.model.RoomStatus;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import java.util.List;
+
+@Repository
+public interface RoomRepository extends JpaRepository<Room, String> {
+    List<Room> findByStatus(RoomStatus status);
+}
